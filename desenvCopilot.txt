@@ -1,0 +1,1235 @@
+# Documentação de Desenvolvimento com Copilot - BoSolution
+
+## 1. Fluxo de Trabalho com Copilot
+
+### Metodologia de Documentação Incremental
+- O Copilot documentará toda orientação, decisões técnicas e passos gerados em cada conversa dentro deste arquivo
+- Cada nova interação será incrementada neste documento, mantendo histórico completo
+- Todas as mudanças serão submetidas via Pull Request para facilitar auditoria e revisão
+- O branch será criado a partir do main, garantindo rastreabilidade completa de todas as alterações
+
+### Processo de Desenvolvimento
+- Branch criado: copilot-dev-documentation
+- Cada mudança significativa será commitada com mensagens descritivas
+- Pull Requests serão utilizados para merge das funcionalidades
+- Documentação será atualizada a cada iteração do desenvolvimento
+
+## 2. Resumo Inicial da Arquitetura
+
+### Visão Geral da Solução
+A BoSolution é uma solução empresarial completa baseada em Clean Architecture, seguindo princípios SOLID e padrões modernos de desenvolvimento.
+
+### Principais Camadas e Projetos
+
+#### Camada de Apresentação
+- **BoSolution.Api**: API RESTful para acesso aos recursos da solução
+- **BoSolution.CrmWeb**: Interface web React para gestão de usuários, clientes, interações, vendas e relatórios
+- **BoSolution.WebSuite**: Interface web principal da solução (React)
+- **BoSolution.Mobile**: Aplicativo móvel para acesso aos recursos
+
+#### Camada de Aplicação
+- **BoSolution.Application**: Orquestra regras de negócio, implementa CQRS e Mediator
+
+#### Camada de Domínio
+- **BoSolution.Domain**: Contém entidades e regras de negócio core
+  
+  **Entidades Principais:**
+  - User (UserSystem, UserOperator, UserClient)
+  - Client, Interaction, Sale, Report
+  - Equipment, Plant, Sector, Insumo
+  - Maintenance, Notification
+
+#### Camada de Infraestrutura
+- **BoSolution.Infrastructure**: Implementa acesso a dados e serviços externos
+- **BoSolution.Database**: PostgreSQL com Entity Framework
+
+#### Camadas de Suporte
+- **BoSolution.Shared**: Biblioteca compartilhada com utilitários
+- **BoSolution.Tests.Unit**: Testes unitários
+- **BoSolution.Tests.Integration**: Testes de integração
+
+### Arquitetura de Usuários
+Sistema hierárquico com três tipos de usuários:
+1. **UserSystem**: Administrador root que gerencia toda a solução
+2. **UserOperator**: Usuários que gerenciam negócios e interagem com clientes
+3. **UserClient**: Usuários finais que acessam recursos oferecidos pelos operadores
+
+### Tecnologias Core
+- **Backend**: C# .NET Core, Entity Framework, PostgreSQL
+- **Frontend**: React
+- **Containerização**: Docker
+- **Cloud**: Azure
+- **Arquitetura**: Clean Architecture, CQRS, Mediator, Microserviços
+- **Segurança**: Autenticação, autorização, MFA, criptografia
+
+### Funcionalidades Principais
+- Gestão completa de usuários e permissões
+- CRM para gestão de clientes e interações
+- Sistema de vendas e relatórios comerciais
+- Gestão de plantas, setores e equipamentos
+- Sistema de manutenção preventiva, corretiva e preditiva
+- Notificações push e por e-mail
+- Recuperação segura de senhas com MFA
+
+## 3. Próximos Passos Sugeridos
+
+### Setup Frontend
+1. Configurar ambiente React para BoSolution.CrmWeb
+2. Configurar ambiente React para BoSolution.WebSuite
+3. Implementar componentes base e sistema de roteamento
+4. Configurar autenticação e autorização no frontend
+
+### Setup Backend
+1. Configurar estrutura de projetos .NET Core
+2. Implementar camada de domínio com entidades principais
+3. Configurar Entity Framework e PostgreSQL
+4. Implementar camada de aplicação com CQRS e Mediator
+5. Desenvolver API RESTful com Swagger
+
+### Integração e DevOps
+1. Configurar Docker para containerização
+2. Implementar CI/CD pipeline
+3. Configurar ambiente Azure
+4. Implementar testes unitários e de integração
+5. Configurar monitoramento e logging
+
+### Segurança e Qualidade
+1. Implementar sistema de autenticação JWT
+2. Configurar autorização baseada em roles
+3. Implementar MFA para recuperação de senhas
+4. Configurar testes de segurança automatizados
+
+## 4. Orientações Iniciais para Setup
+
+### Pré-requisitos
+- .NET Core SDK
+- Node.js e npm/yarn
+- PostgreSQL
+- Docker Desktop
+- Visual Studio ou VS Code
+
+### Estrutura de Desenvolvimento
+- Utilizar Git Flow para controle de versão
+- Implementar code review obrigatório
+- Seguir padrões de nomenclatura consistentes
+- Documentar APIs com Swagger
+- Manter cobertura de testes acima de 80%
+
+### Configuração de Ambiente
+1. Clonar repositório
+2. Configurar strings de conexão
+3. Executar migrations do banco
+4. Instalar dependências frontend
+5. Configurar variáveis de ambiente
+
+---
+**Data de Criação**: $(date)
+**Branch**: copilot-dev-documentation
+**Versão**: 1.0
+
+---
+## Histórico de Atualizações
+- **v1.0**: Criação inicial da documentação com arquitetura base e orientações de setup
+
+---
+## v2.0 - Implementação do Frontend BoSolution.CrmWeb
+
+### Data da Atualização
+**2025-01-01** - Implementação inicial do tema visual do frontend
+
+### Objetivos Cumpridos
+✅ Estruturar a base do diretório BoSolution.CrmWeb  
+✅ Setup inicial de React com Vite, TypeScript e Styled Components  
+✅ Criar tema inicial baseado em paleta de cores especificada  
+✅ Implementar componentes de exemplo (Card/Icon)  
+✅ Documentar todas as decisões técnicas  
+
+### Decisões Técnicas Implementadas
+
+#### 1. Stack Tecnológico Escolhido
+- **Vite**: Build tool moderna e rápida para desenvolvimento React
+- **React 18**: Framework principal para UI
+- **TypeScript**: Tipagem estática para maior robustez
+- **Styled Components**: Sistema de estilização CSS-in-JS para theming avançado
+- **Arquitetura de Componentes**: Estrutura modular e reutilizável
+
+**Justificativa**: Stack moderna que oferece desenvolvimento rápido, tipagem segura e sistema de temas flexível para evolução incremental.
+
+#### 2. Estrutura de Pastas Implementada
+```
+BoSolution.CrmWeb/
+├── src/
+│   ├── components/           # Componentes reutilizáveis
+│   │   ├── Card/            # Componente de cartão
+│   │   ├── Icon/            # Sistema de ícones
+│   │   └── index.ts         # Exportações centralizadas
+│   ├── themes/              # Sistema de temas
+│   │   ├── theme.ts         # Definição do tema principal
+│   │   ├── ThemeProvider.tsx # Provider do tema
+│   │   ├── GlobalStyles.ts  # Estilos globais
+│   │   └── index.ts         # Exportações de tema
+│   ├── pages/               # Páginas da aplicação
+│   │   └── Demo/            # Página de demonstração
+│   ├── assets/              # Recursos estáticos
+│   │   └── images/          # Imagens e referências visuais
+│   ├── hooks/               # Custom hooks (preparado)
+│   ├── utils/               # Utilitários (preparado)
+│   └── types/               # Definições de tipos TypeScript
+└── package.json
+```
+
+#### 3. Sistema de Tema Visual Implementado
+
+**Paleta de Cores (baseada na referência style_frontend.jpg):**
+- **Azul Primário**: `#2563EB` - Cor principal para elementos de destaque
+- **Laranja**: `#EA580C` - Cor secundária para chamadas de ação
+- **Rosa**: `#EC4899` - Cor de acento para elementos especiais
+- **Amarelo**: `#FBBF24` - Cor de destaque para alertas e informações
+- **Roxo**: `#9333EA` - Cor complementar para gradientes
+- **Ciano**: `#06B6D4` - Cor de apoio para elementos informativos
+- **Fundo Escuro**: `#0F172A` - Fundo principal da aplicação
+
+**Gradientes Implementados:**
+- Primário: Azul → Roxo (`linear-gradient(135deg, #2563EB 0%, #9333EA 100%)`)
+- Secundário: Laranja → Rosa (`linear-gradient(135deg, #EA580C 0%, #EC4899 100%)`)
+- Accent: Ciano → Amarelo (`linear-gradient(135deg, #06B6D4 0%, #FBBF24 100%)`)
+
+#### 4. Componentes de Exemplo Criados
+
+**Card Component:**
+- Variantes: `default`, `gradient`, `outlined`
+- Cores: `primary`, `secondary`, `accent`
+- Tamanhos de padding: `small`, `medium`, `large`
+- Interatividade: hover effects, click handlers
+- Exemplos funcionais demonstrando todas as variações
+
+**Icon Component:**
+- Sistema de ícones SVG responsivo
+- Suporte a cores dinâmicas do tema
+- Variante com gradientes
+- Tamanhos: `small`, `medium`, `large`, `xlarge`
+- Ícones implementados: user, dashboard, settings, notification, chart, client, sales, help
+
+#### 5. Configuração de Build e Desenvolvimento
+
+**Scripts NPM configurados:**
+- `npm run dev`: Servidor de desenvolvimento com hot reload
+- `npm run build`: Build de produção otimizado
+- `npm run preview`: Preview da build de produção
+
+**TypeScript configurado com:**
+- Tipagem estrita habilitada
+- Declarações de módulo para styled-components
+- Suporte completo ao tema personalizado
+
+### Integração com Arquitetura BoSolution
+
+#### Preparação para Backend Integration
+- Estrutura de `types/` preparada para interfaces da API
+- `hooks/` preparado para custom hooks de integração
+- `utils/` preparado para funções auxiliares
+- Arquitetura componentizada facilita integração com dados dinâmicos
+
+#### Próximos Passos Sugeridos
+
+**Fase 1 - Expansão de Componentes (Próximo PR):**
+1. Implementar Button component com variantes do tema
+2. Criar Input/Form components seguindo o design system
+3. Desenvolver Navigation/Header components
+4. Implementar Modal/Dialog components
+
+**Fase 2 - Páginas Funcionais:**
+1. Dashboard principal com métricas
+2. Gestão de usuários (UserSystem, UserOperator, UserClient)
+3. Módulo de clientes (ClientManagement)
+4. Sistema de vendas (SalesManagement)
+5. Relatórios (ReportManagement)
+
+**Fase 3 - Integração Backend:**
+1. Configurar Axios/React Query para API calls
+2. Implementar autenticação JWT
+3. Criar hooks para gestão de estado global
+4. Integrar com endpoints da BoSolution.Api
+
+**Fase 4 - Funcionalidades Avançadas:**
+1. Sistema de notificações push
+2. Recuperação de senha com MFA
+3. Upload de arquivos
+4. Filtros e busca avançada
+
+### Referências Implementadas
+- **style_frontend.jpg**: Referência visual utilizada para paleta de cores ✅
+- **Demo Page**: Página de demonstração completa do tema implementado ✅
+- **Screenshot**: Captura de tela do resultado final disponível
+
+### Observações para Evolução Incremental
+- Todos os componentes criados têm comentários explicativos
+- Sistema de tema é extensível para novas cores e variantes
+- Estrutura de pastas permite crescimento modular
+- TypeScript garante consistência durante evolução
+- Styled Components facilita manutenção de estilos
+
+### Build Status
+✅ **Build Successful**: Aplicação compila sem erros  
+✅ **Development Server**: Funcional em http://localhost:5173  
+✅ **Theme System**: Implementado e funcionando  
+✅ **Components Demo**: Página de demonstração completa  
+
+---
+## v3.0 - Implementação do Dashboard Principal
+
+### Data da Atualização
+**2025-01-01** - Implementação da tela inicial (Dashboard) do BoSolution.CrmWeb
+
+### Objetivos Cumpridos ✅
+✅ Criar componente DashboardPage em `BoSolution.CrmWeb/pages/DashboardPage.tsx`  
+✅ Layout responsivo com cards coloridos, ícones conectados e visual moderno  
+✅ Usar ThemeProvider já definido: paleta de cores, gradientes e estilo global  
+✅ Cards de exemplo: Usuários, Clientes, Vendas, Relatórios, Notificações  
+✅ Adicionar exemplos de componentes reutilizáveis (Card, Icon, Notification)  
+✅ Incluir comentários facilitando evolução incremental  
+✅ Documentar decisões técnicas e próximos passos  
+
+### Implementação Realizada
+
+#### 1. Dashboard Page (DashboardPage.tsx)
+**Localização**: `BoSolution.CrmWeb/src/pages/DashboardPage/DashboardPage.tsx`
+
+**Características implementadas:**
+- **Layout Responsivo**: Grid adaptável que funciona em desktop e mobile
+- **Visual Moderno**: Cards com gradientes coloridos baseados na paleta do tema
+- **Ícones Conectados**: Sistema de ícones SVG integrado com colorização dinâmica
+- **Interatividade**: Hover effects, transformações suaves e feedback visual
+
+**Módulos do Dashboard:**
+1. **Gestão de Usuários** (Card gradiente azul → roxo)
+   - Estatísticas: 156 total, 142 ativos, 8 novos
+   - Ícone: usuário com gradiente
+   
+2. **Clientes** (Card gradiente laranja → rosa)
+   - Estatísticas: 89 total, 76 ativos, 5 novos
+   - Ícone: clientes com gradiente
+   
+3. **Vendas** (Card gradiente ciano → amarelo)
+   - Estatísticas: 234 total, 187 fechadas, 47 pendentes
+   - Ícone: vendas com gradiente
+   
+4. **Relatórios** (Card padrão escuro)
+   - Estatísticas: 45 gerados, 12 agendados, 8 automatizados
+   - Ícone: gráfico em azul
+   
+5. **Notificações** (Card padrão escuro)
+   - Estatísticas: 23 não lidas, 156 total, 3 urgentes
+   - Ícone: notificação em laranja
+
+#### 2. Componente Notification Criado
+**Localização**: `BoSolution.CrmWeb/src/components/Notification/Notification.tsx`
+
+**Características:**
+- Suporte a tipos: `info`, `success`, `warning`, `error`
+- Variantes: `default`, `filled`, `outlined`
+- Tamanhos: `small`, `medium`, `large`
+- Ícones integrados automaticamente por tipo
+- Estilização consistente com o tema
+
+#### 3. Seções do Dashboard
+
+**Métricas Rápidas:**
+- Cards com indicadores KPI principais
+- Variantes gradient e outlined
+- Valores monetários e percentuais
+
+**Atividades Recentes:**
+- Notificações funcionais com tipos diferenciados
+- Cores e ícones contextuais
+- Layout responsivo em grid
+
+#### 4. Integração com Sistema Existente
+- **App.tsx atualizado** para usar DashboardPage em vez de DemoPage
+- **Componentes exportados** no índice principal
+- **Build e TypeScript** funcionando perfeitamente
+- **Tema visual** totalmente integrado
+
+### Decisões Técnicas Documentadas
+
+#### 1. Uso de Mocks vs Dados Reais por Ambiente
+**Estratégia implementada:**
+```typescript
+// Dados mock para demonstração (preparados para integração com backend)
+const dashboardModules = [
+  // ... dados estáticos para desenvolvimento e testes
+] as const;
+```
+
+**Orientações para evolução:**
+- **Desenvolvimento**: Usar mocks estáticos para prototipagem rápida
+- **Testes**: Manter mocks controlados para testes consistentes  
+- **Produção**: Substituir por chamadas de API reais via hooks customizados
+
+#### 2. Padrão de Componentes Estabelecido
+**Estrutura seguida:**
+- Tipagem TypeScript rigorosa com `as const` para literais
+- Props interface bem definidas
+- Styled Components com tema integrado
+- Comentários JSDoc para documentação
+- Preparação para evolução incremental
+
+#### 3. Arquitetura de Pastas Expandida
+```
+src/
+├── pages/
+│   ├── DashboardPage/         # ✅ Novo: Dashboard principal
+│   │   ├── DashboardPage.tsx
+│   │   └── index.ts
+│   └── Demo/                  # Mantido para referência
+├── components/
+│   ├── Card/                  # Existente
+│   ├── Icon/                  # Existente  
+│   └── Notification/          # ✅ Novo: Sistema de notificações
+│       ├── Notification.tsx
+│       └── index.ts
+```
+
+#### 4. Visual Inspirado na Referência
+**Elementos implementados baseados na style_frontend.jpg:**
+- Fundo escuro (`#0F172A`) como base
+- Cards com gradientes vibrantes
+- Sistema de cores harmônico (azul, laranja, rosa, amarelo, roxo, ciano)
+- Layout em grid responsivo
+- Ícones SVG customizados e coloridos
+- Transições suaves e hover effects
+
+### Instruções para Testes
+
+#### Testes com Mocks (Recomendado)
+```bash
+# Ambiente de desenvolvimento
+npm run dev
+# Acesso: http://localhost:5173
+# Dados: Mocks estáticos para demonstração
+```
+
+#### Preparação para Dados Reais
+```typescript
+// Futuro: hooks para integração com backend
+const { data: userStats } = useUserStats();
+const { data: salesMetrics } = useSalesMetrics();
+const { data: notifications } = useNotifications();
+```
+
+### Próximos Passos Sugeridos
+
+#### Fase 1 - Navegação e Roteamento (Próximo PR)
+1. **Instalar React Router**: `npm install react-router-dom`
+2. **Criar estrutura de rotas**: 
+   ```
+   /dashboard     -> DashboardPage
+   /users         -> UserManagement  
+   /clients       -> ClientManagement
+   /sales         -> SalesManagement
+   /reports       -> ReportManagement
+   ```
+3. **Implementar navegação**: Header com menu e breadcrumbs
+
+#### Fase 2 - Integração com Backend
+1. **Configurar Axios/React Query**: `npm install axios @tanstack/react-query`
+2. **Criar hooks para API calls**:
+   ```typescript
+   // hooks/useUsers.ts
+   export const useUsers = () => useQuery(['users'], fetchUsers);
+   
+   // hooks/useClients.ts  
+   export const useClients = () => useQuery(['clients'], fetchClients);
+   ```
+3. **Implementar autenticação JWT**
+4. **Criar context para estado global**
+
+#### Fase 3 - Páginas Funcionais
+1. **UserManagement**: CRUD completo de usuários
+2. **ClientManagement**: Gestão de clientes e histórico
+3. **SalesManagement**: Pipeline de vendas
+4. **ReportManagement**: Geração e visualização de relatórios
+
+#### Fase 4 - Funcionalidades Avançadas  
+1. **Sistema de notificações push**
+2. **Upload de arquivos e anexos**
+3. **Filtros e busca avançada**
+4. **Exportação de dados (PDF, Excel)**
+5. **Tema personalizável pelo usuário**
+
+### Orientações para Evolução do Frontend
+
+#### 1. Manutenção da Consistência Visual
+- **Sempre usar** o sistema de cores do tema definido
+- **Reutilizar** componentes existentes antes de criar novos
+- **Seguir** padrões de nomenclatura estabelecidos
+- **Manter** comentários e documentação atualizada
+
+#### 2. Integração Incremental
+- **Substituir mocks gradualmente** por dados reais
+- **Testar** cada integração isoladamente
+- **Manter** backward compatibility durante transições
+- **Versionar** mudanças de API
+
+#### 3. Performance e UX
+- **Implementar** loading states para operações assíncronas
+- **Adicionar** error boundaries para tratamento de erros
+- **Otimizar** bundle size com code splitting
+- **Garantir** acessibilidade (a11y) em novos componentes
+
+### Build Status Final
+✅ **Build Successful**: Aplicação compila sem erros TypeScript  
+✅ **Development Server**: Funcional em http://localhost:5173  
+✅ **Dashboard Implementado**: Layout completo e responsivo  
+✅ **Componentes Funcionais**: Cards, Ícones, Notificações  
+✅ **Tema Integrado**: Sistema de cores e gradientes aplicado  
+✅ **Screenshot**: Resultado visual documentado  
+
+### Screenshot do Resultado
+![Dashboard BoSolution](https://github.com/user-attachments/assets/9a7c8127-143a-49f0-9fc6-efb61109d11c)
+
+O dashboard apresenta:
+- Layout responsivo com 5 cards principais
+- Gradientes coloridos (azul→roxo, laranja→rosa, ciano→amarelo)
+- Métricas rápidas com indicadores KPI
+- Seção de atividades recentes com notificações tipificadas
+- Design moderno e profissional alinhado com a referência visual
+
+---
+## v6.0 - Implementação da Nova Hierarquia UserClient com Cadastro Inline de Empresas
+
+### Data da Atualização
+**2025-01-02** - Implementação completa do fluxo de cadastro de usuário cliente conforme nova hierarquia
+
+### Objetivos Cumpridos ✅
+✅ **Nova hierarquia implementada**: Suite (UserSystem) → Empresa (UserOperator) → Empresa Cliente (UserClient)  
+✅ **Combobox de empresa cliente**: Adicionado com opção "Nova" para cadastro inline  
+✅ **Fluxo de cadastro inline**: Modal integrado para criação de empresas clientes  
+✅ **Retorno automático**: Após criar empresa, volta ao cadastro do usuário com empresa vinculada  
+✅ **Ajuste de permissões**: Operadores visualizam e gerenciam empresas clientes de sua empresa  
+✅ **Documentação completa**: Todas as decisões registradas no arquivo Copilot  
+✅ **Telas ajustadas**: Interface seguindo padrões de qualidade e arquitetura estabelecidos  
+
+### Implementação Técnica Realizada
+
+#### 1. Estrutura de Dados Atualizada
+
+**Tipos de Empresa Diferenciados:**
+```typescript
+export type CompanyType = 'operator' | 'client';
+
+export interface Company {
+  // ... campos existentes
+  companyType: CompanyType; // 'operator' para operadores, 'client' para clientes
+  parentCompanyId?: string; // Para empresas clientes: ID da empresa operadora
+}
+```
+
+**Hierarquia Implementada:**
+- **Empresa Operadora** (`companyType: 'operator'`): Onde trabalham os UserOperators
+- **Empresa Cliente** (`companyType: 'client'`): Onde trabalham os UserClients (clientes das operadoras)
+- **Relacionamento**: Empresas clientes são vinculadas a empresas operadoras via `parentCompanyId`
+
+#### 2. Componente ClientCompanyForm Criado
+
+**Localização**: `src/components/ClientCompanyForm/ClientCompanyForm.tsx`
+
+**Características implementadas:**
+- **Formulário inline completo**: Campos para CNPJ, email, telefone, endereço
+- **Validação integrada**: CNPJ brasileiro, email, campos obrigatórios
+- **Formatação automática**: Máscara de CNPJ aplicada durante digitação
+- **Integração com tema**: Segue paleta de cores e componentes estabelecidos
+- **Feedback visual**: Loading states, validação de erros, informações contextuais
+
+**Fluxo de Funcionamento:**
+1. Usuário seleciona "Nova Empresa Cliente" no dropdown
+2. Formulário inline aparece imediatamente na mesma modal
+3. Após preenchimento e validação, empresa é criada
+4. Formulário desaparece automaticamente
+5. Nova empresa fica selecionada no dropdown principal
+
+#### 3. Lógica de Filtragem por Hierarquia
+
+**Função getCompanyOptions() Atualizada:**
+```typescript
+const getCompanyOptions = (): SelectOption[] => {
+  if (formData.userType === 'UserOperator') {
+    // Para UserOperator: mostra empresas operadoras
+    return operatorCompanies.map(company => ({
+      value: company.id,
+      label: company.name
+    }));
+  } else if (formData.userType === 'UserClient') {
+    // Para UserClient: mostra empresas clientes + opção "Nova"
+    const clientOptions = clientCompanies.map(company => ({
+      value: company.id,
+      label: company.name
+    }));
+    
+    return [
+      ...clientOptions,
+      { value: '__NEW__', label: '+ Nova Empresa Cliente' }
+    ];
+  }
+  
+  return companies.map(company => ({ value: company.id, label: company.name }));
+};
+```
+
+**Funções de Filtro por Permissões:**
+- `getClientCompaniesForUser()`: Filtra empresas clientes baseado no usuário logado
+- `getOperatorCompanies()`: Retorna apenas empresas operadoras
+- **UserSystem**: Vê todas as empresas (operadoras e clientes)
+- **UserOperator**: Vê apenas empresas clientes vinculadas à sua empresa operadora
+
+#### 4. Fluxo de Cadastro Implementado
+
+**Estados de Controle:**
+```typescript
+const [showClientCompanyForm, setShowClientCompanyForm] = useState(false);
+const [clientCompanies, setClientCompanies] = useState<Company[]>([]);
+const [operatorCompanies, setOperatorCompanies] = useState<Company[]>([]);
+```
+
+**Handlers de Fluxo:**
+- `handleCompanySelect()`: Detecta seleção de "Nova" e ativa formulário inline
+- `handleClientCompanyCreated()`: Processa criação bem-sucedida da empresa
+- `handleClientCompanyCancel()`: Cancela criação e limpa seleção
+
+**Sequência de Ações:**
+1. Usuário seleciona tipo "Cliente" → Aparece campo "Empresa Cliente"
+2. Usuário clica dropdown → Vê empresas existentes + "Nova Empresa Cliente"
+3. Usuário seleciona "Nova" → Formulário inline aparece instantaneamente
+4. Usuário preenche dados → Clica "Criar Empresa"
+5. Sistema cria empresa → Atualiza lista → Seleciona nova empresa automaticamente
+6. Formulário inline some → Usuário continua cadastro do cliente
+
+#### 5. Integração com Mock Data
+
+**Dados de Teste Atualizados:**
+- **2 empresas operadoras**: Tech Solutions Ltda, Indústria Brasileira S.A.
+- **3 empresas clientes**: Cliente Exemplo Ltda, Agronegócio do Sul, Comércio Regional ME
+- **Relacionamentos definidos**: Empresas clientes vinculadas às operadoras via `parentCompanyId`
+- **Usuários atualizados**: UserClients agora têm `companyId` apontando para empresas clientes
+
+#### 6. Interface Visual Atualizada
+
+**Labels Contextuais:**
+- **UserOperator**: "Empresa *" (obrigatório)
+- **UserClient**: "Empresa Cliente" (com opção Nova)
+
+**Helper Texts Informativos:**
+- **UserOperator**: "Apenas empresas associadas ao seu usuário"
+- **UserClient**: "Selecione a empresa onde o cliente trabalha ou crie uma nova"
+
+**Feedback Visual:**
+- Formulário inline com fundo contrastante
+- Ícone informativo explicando vinculação automática
+- Loading states durante criação da empresa
+- Dropdown desabilitado após seleção bem-sucedida
+
+### Regras de Negócio Implementadas
+
+#### 1. Hierarquia de Acesso
+- **UserSystem**: Acesso total a todas as empresas e usuários
+- **UserOperator**: Gerencia apenas empresas clientes de sua empresa operadora
+- **UserClient**: Pertence a uma empresa cliente específica
+
+#### 2. Criação de Empresas Clientes
+- Empresas clientes são automaticamente vinculadas à empresa operadora do usuário criador
+- UserOperators podem criar empresas clientes que ficam sob sua gestão
+- UserSystem pode criar empresas clientes e definir qual operador as gerencia
+
+#### 3. Validações Implementadas
+- **CNPJ obrigatório** com validação de formato brasileiro (14 dígitos)
+- **Nome da empresa obrigatório** 
+- **Email opcional** mas validado quando preenchido
+- **Campos de endereço opcionais** para flexibilidade
+
+#### 4. Fluxo de Retorno
+- Após criação bem-sucedida, formulário inline desaparece automaticamente
+- Nova empresa é selecionada imediatamente no dropdown principal
+- Lista de empresas é atualizada para incluir a nova empresa
+- Usuário pode continuar o cadastro do cliente sem interrupções
+
+### Screenshots da Implementação
+
+**Formulário com Opção "Nova":**
+![UserClient Form with Nova Option](https://github.com/user-attachments/assets/7c409bfa-1597-40b4-bae4-0518f382c7ad)
+
+**Cadastro Inline de Empresa Cliente:**
+![Inline Company Creation](https://github.com/user-attachments/assets/92f07336-ddcb-4a48-bde4-84359189def7)
+
+### Funcionalidades Testadas e Validadas ✅
+
+#### 1. Fluxo Completo de Cadastro
+- ✅ Seleção de tipo "Cliente" exibe campo "Empresa Cliente"
+- ✅ Dropdown mostra empresas existentes + opção "Nova"
+- ✅ Seleção de "Nova" ativa formulário inline instantaneamente
+- ✅ Preenchimento e criação da empresa funciona corretamente
+- ✅ Retorno automático com empresa selecionada
+
+#### 2. Validações e UX
+- ✅ Validação de CNPJ com formatação automática
+- ✅ Campos obrigatórios destacados visualmente
+- ✅ Loading states durante operações assíncronas
+- ✅ Feedback visual para ações bem-sucedidas
+- ✅ Cancelamento limpa estado corretamente
+
+#### 3. Hierarquia e Permissões
+- ✅ UserSystem vê todas as empresas (operadoras e clientes)
+- ✅ UserOperator vê apenas empresas clientes de sua operadora
+- ✅ Empresas clientes criadas são vinculadas corretamente
+- ✅ Relacionamentos parentCompanyId funcionam conforme esperado
+
+#### 4. Integração com Sistema Existente
+- ✅ Componentes reutilizam tema e padrões estabelecidos
+- ✅ Mock data expandida com novos tipos de empresa
+- ✅ Build e TypeScript sem erros
+- ✅ Interface responsiva mantida
+
+### Orientações para Evolução
+
+#### 1. Integração com Backend Real
+```typescript
+// Substituir mocks por APIs reais
+const { data: clientCompanies } = useClientCompanies(currentUser.id);
+const createClientCompanyMutation = useCreateClientCompany();
+
+// Implementar hooks específicos para hierarquia
+const { data: operatorCompanies } = useOperatorCompanies();
+const { data: companiesByUser } = useCompaniesByUser(userId, userType);
+```
+
+#### 2. Funcionalidades Avançadas Sugeridas
+- **Busca em tempo real**: Filtro de empresas por nome durante digitação
+- **Validação de CNPJ online**: Integração com APIs de consulta de CNPJ
+- **Upload de documentos**: Anexar contrato social, documentos da empresa
+- **Histórico de alterações**: Log de mudanças nas empresas clientes
+- **Aprovação de empresas**: Workflow de aprovação para novas empresas
+
+#### 3. Melhorias de Performance
+- **Lazy loading**: Carregar empresas sob demanda
+- **Cache inteligente**: Evitar recarregamentos desnecessários
+- **Debounce**: Otimizar chamadas de API durante digitação
+- **Virtual scrolling**: Para listas grandes de empresas
+
+#### 4. Segurança e Auditoria
+- **Log de ações**: Registrar criação/edição de empresas
+- **Validação de permissões**: Verificar no backend antes de operações
+- **Criptografia de dados**: Para informações sensíveis da empresa
+- **Backup automático**: Para dados críticos de empresas
+
+### Build Status Final
+✅ **Build Successful**: Aplicação compila sem erros TypeScript  
+✅ **Development Server**: Funcional em http://localhost:5173  
+✅ **Nova Hierarquia**: Implementada completamente conforme especificação  
+✅ **Fluxo Inline**: Cadastro de empresa cliente funcionando perfeitamente  
+✅ **Testes Manuais**: Todos os cenários validados com sucesso  
+✅ **Documentação**: Completa e atualizada no arquivo Copilot  
+
+### Resumo da Arquitetura Final Expandida
+
+```
+src/
+├── types/
+│   ├── User.ts                    # Tipos de usuário com companyId para UserClient
+│   └── Company.ts                 # ✅ Tipos atualizados com companyType e parentCompanyId
+├── data/
+│   ├── mockUsers.ts              # Usuários vinculados a empresas clientes
+│   └── mockCompanies.ts          # ✅ Empresas operadoras e clientes + funções de filtro
+├── components/
+│   ├── ClientCompanyForm/        # ✅ Formulário inline para empresas clientes
+│   ├── Button/                   # Usado nos formulários
+│   ├── Input/                    # Usado nos formulários com validação
+│   ├── Select/                   # Usado para dropdowns de empresa
+│   ├── Radio/                    # Usado para status
+│   ├── Modal/                    # Container dos formulários
+│   └── ... outros componentes
+├── pages/
+│   ├── UserManagementPage/       # ✅ Formulários dinâmicos com hierarquia implementada
+│   ├── CompanyManagementPage/    # ✅ Atualizada para suportar tipos de empresa
+│   └── DashboardPage/            # Existente - tela inicial
+└── themes/                       # ✅ Cores de borda adicionadas para ClientCompanyForm
+```
+
+**Decisões Arquiteturais Documentadas:**
+
+1. **Separação de Responsabilidades**: Empresas operadoras vs empresas clientes
+2. **Formulário Inline**: Mantém contexto do usuário sem quebrar fluxo
+3. **Validação Client-Side**: CNPJ, email, campos obrigatórios
+4. **Estado Reativo**: Atualizações automáticas de listas e seleções
+5. **Componentes Reutilizáveis**: Máximo reuso de componentes existentes
+6. **Theme Integration**: Todos os novos componentes seguem tema estabelecido
+
+**Próximos Passos Recomendados:**
+
+1. **Implementar testes unitários** para componente ClientCompanyForm
+2. **Integrar com backend real** substituindo mocks por APIs
+3. **Adicionar validação de CNPJ online** para empresas brasileiras
+4. **Implementar sistema de aprovação** para novas empresas clientes
+5. **Criar relatórios de hierarquia** mostrando relações empresa-usuário
+
+---
+## v4.0 - Implementação UserManagement Completa
+
+### Data da Atualização
+**2025-01-02** - Implementação completa da tela UserManagement no BoSolution.CrmWeb
+
+### Objetivos Cumpridos ✅
+✅ Criar UserManagementPage em `BoSolution.CrmWeb/pages/UserManagementPage.tsx`  
+✅ Listagem dos usuários com colunas: Nome, Email, Tipo (UserSystem, UserOperator, UserClient), Status (Ativo/Inativo)  
+✅ Botão para novo usuário, com modal/formulário para cadastro  
+✅ Opções de editar e excluir usuários  
+✅ Visual seguindo o tema e padrão global já implementados (cores, gradientes, ícones, cards)  
+✅ Utilizar mocks para testes; preparar integração com backend para dados reais  
+✅ Criar componentes reutilizáveis: Tabela customizada, Modal de cadastro/edição, Botões, inputs e feedback visual padronizados  
+✅ Documentar incrementalmente as decisões técnicas e próximos passos sugeridos  
+
+### Implementação Realizada
+
+#### 1. Estrutura de Tipos Criada (src/types/User.ts)
+**Tipos de usuários implementados:**
+- **UserSystem**: Administrador root que gerencia toda a solução
+- **UserOperator**: Usuários que gerenciam negócios e interagem com clientes  
+- **UserClient**: Usuários finais que acessam recursos oferecidos pelos operadores
+
+**Interfaces definidas:**
+- `BaseUser`: Interface base com campos comuns
+- `UserSystem`, `UserOperator`, `UserClient`: Interfaces específicas com campos especializados
+- `CreateUserRequest`, `UpdateUserRequest`: Interfaces para operações CRUD
+- `UserFilters`, `UserListParams`: Interfaces para filtros e paginação
+
+#### 2. Componentes Reutilizáveis Criados
+
+**Button Component (src/components/Button/):**
+- Variantes: `filled`, `outlined`, `ghost`, `gradient`
+- Cores: `primary`, `secondary`, `accent`, `success`, `warning`, `error`
+- Tamanhos: `small`, `medium`, `large`
+- Estados: disabled, loading, fullWidth
+- Integração completa com o tema estabelecido
+
+**Input Component (src/components/Input/):**
+- Variantes: `outlined`, `filled`
+- Tamanhos: `small`, `medium`, `large`
+- Suporte a ícones esquerda/direita
+- Validação visual com states de erro
+- Labels e helper text integrados
+
+**Table Component (src/components/Table/):**
+- Configuração flexível de colunas
+- Suporte a sorting por coluna
+- Sistema de ações customizáveis por linha
+- Estados de loading e empty
+- Responsivo e acessível
+
+**Modal Component (src/components/Modal/):**
+- Tamanhos: `small`, `medium`, `large`, `xlarge`
+- Fechamento por ESC, overlay click ou botão
+- Gerenciamento de scroll do body
+- Transições suaves de entrada/saída
+
+#### 3. UserManagementPage Implementada
+
+**Funcionalidades principais:**
+- **Dashboard de estatísticas**: Cards com totais por tipo e status de usuários
+- **Sistema de filtros**: Busca por texto, filtro por tipo de usuário, filtro por status
+- **Tabela responsiva**: Com sorting, ações de editar/excluir
+- **CRUD completo**: Criar, editar, excluir usuários com validação
+- **Formulários dinâmicos**: Campos específicos baseados no tipo de usuário
+
+**Visual e UX:**
+- Layout responsivo com grid de estatísticas
+- Cards com gradientes coloridos seguindo o tema
+- Badges coloridos para tipos de usuário (Sistema=azul, Operador=laranja, Cliente=ciano)
+- Estados visuais para status (Ativo=verde, Inativo=vermelho)
+- Modais com sobreposição escura e animações suaves
+
+#### 4. Sistema de Dados Mock Implementado (src/data/mockUsers.ts)
+
+**Mock API com delay simulado:**
+- `fetchUsers()`: Carrega lista de usuários
+- `createUser()`: Cria novo usuário
+- `updateUser()`: Atualiza usuário existente
+- `deleteUser()`: Remove usuário
+- Delays de 800-1200ms para simular latência real
+
+**Dados de teste:**
+- 8 usuários mock com diversidade de tipos e status
+- Dados realistas com nomes, emails, datas
+- Estatísticas calculadas dinamicamente
+
+#### 5. Decisões Técnicas Documentadas
+
+**Estrutura de Mocks vs Dados Reais:**
+```typescript
+// Ambiente de desenvolvimento: mocks para prototipagem rápida
+const users = await fetchUsers(); // Mock API
+
+// Ambiente de produção: substituir por hooks reais
+const { data: users } = useUsers(); // Real API hook
+```
+
+**Padrão de Componentes Estabelecido:**
+- Tipagem TypeScript rigorosa com interfaces bem definidas
+- Styled Components com integração completa ao tema
+- Props interfaces documentadas com JSDoc
+- Preparação para evolução incremental
+
+**Arquitetura de Filtros Reativa:**
+```typescript
+// Filtros aplicados automaticamente via useEffect
+useEffect(() => {
+  let filtered = [...users];
+  if (searchTerm) filtered = filtered.filter(/* search logic */);
+  if (filterType) filtered = filtered.filter(/* type logic */);
+  if (filterStatus) filtered = filtered.filter(/* status logic */);
+  setFilteredUsers(filtered);
+}, [users, searchTerm, filterType, filterStatus]);
+```
+
+### Screenshots da Implementação
+
+**Tela Principal com Dados:**
+![UserManagement Lista](https://github.com/user-attachments/assets/83fab3fc-c0a7-4e01-aa57-c0f6f6ff464b)
+
+**Modal de Criação de Usuário:**
+![UserManagement Modal](https://github.com/user-attachments/assets/08031777-1f08-4032-8578-1110caee8abe)
+
+### Funcionalidades Testadas e Validadas ✅
+
+#### 1. Listagem e Estatísticas
+- ✅ Carregamento inicial dos usuários
+- ✅ Cálculo automático de estatísticas (totais, ativos, por tipo)
+- ✅ Exibição em cards coloridos com gradientes
+
+#### 2. Sistema de Filtros
+- ✅ Busca por nome/email em tempo real
+- ✅ Filtro por tipo de usuário (Sistema/Operador/Cliente)
+- ✅ Filtro por status (Ativo/Inativo)
+- ✅ Combinação de múltiplos filtros
+
+#### 3. CRUD de Usuários
+- ✅ Criação de novo usuário com validação
+- ✅ Campos dinâmicos baseados no tipo de usuário
+- ✅ Edição com formulário pré-preenchido
+- ✅ Modal de confirmação para exclusão
+- ✅ Atualização automática da lista após operações
+
+#### 4. Validação e UX
+- ✅ Validação de campos obrigatórios
+- ✅ Estados de loading durante operações
+- ✅ Feedback visual para ações
+- ✅ Responsividade em diferentes resoluções
+
+### Orientações para Integração com Backend
+
+#### 1. Substituição de Mocks por API Real
+```typescript
+// Atual (mock):
+import { fetchUsers, createUser } from '../data/mockUsers';
+
+// Futuro (API real):
+import { useUsers, useCreateUser } from '../hooks/api/useUsers';
+
+const UserManagementPage = () => {
+  // Mock atual
+  const [users, setUsers] = useState<User[]>([]);
+  useEffect(() => { loadUsers(); }, []);
+  
+  // API real futura
+  const { data: users, isLoading } = useUsers();
+  const createUserMutation = useCreateUser();
+};
+```
+
+#### 2. Hooks de API Sugeridos
+```typescript
+// hooks/api/useUsers.ts
+export const useUsers = () => useQuery(['users'], () => api.get('/users'));
+export const useCreateUser = () => useMutation(api.post('/users'));
+export const useUpdateUser = () => useMutation(api.put('/users'));
+export const useDeleteUser = () => useMutation(api.delete('/users'));
+```
+
+#### 3. Autenticação e Permissões
+- Integrar verificação de permissões baseada no tipo de usuário logado
+- UserSystem: acesso total
+- UserOperator: apenas usuários do próprio nível ou abaixo
+- UserClient: somente leitura de próprio perfil
+
+### Próximos Passos Sugeridos
+
+#### Fase 1 - Refinamentos UX (Próximo PR)
+1. **Corrigir warnings do styled-components**: Filtrar props antes de passar para DOM
+2. **Implementar paginação**: Para listas grandes de usuários
+3. **Adicionar confirmação visual**: Toast notifications para ações realizadas
+4. **Melhorar acessibilidade**: ARIA labels, navegação por teclado
+
+#### Fase 2 - Funcionalidades Avançadas
+1. **Bulk operations**: Seleção múltipla para ações em lote
+2. **Exportação de dados**: CSV, PDF, Excel
+3. **Histórico de alterações**: Log de mudanças por usuário
+4. **Upload de avatar**: Sistema de imagem de perfil
+
+#### Fase 3 - Integração Sistema
+1. **Roteamento**: React Router para navegação entre módulos
+2. **Gestão de estado global**: Context ou Redux para autenticação
+3. **Permissões granulares**: Sistema de roles e permissões
+4. **Notificações push**: Sistema de alertas em tempo real
+
+#### Fase 4 - Segurança e Performance
+1. **Autenticação JWT**: Integração com sistema de login
+2. **MFA (Multi-Factor Authentication)**: Para usuários críticos
+3. **Auditoria**: Log de ações para compliance
+4. **Otimização**: Lazy loading, virtualização de tabelas grandes
+
+### Orientações para Manutenção
+
+#### 1. Padrões de Código
+- **Sempre** usar as interfaces de tipo definidas
+- **Manter** consistência visual com o tema estabelecido
+- **Seguir** padrões de nomenclatura React/TypeScript
+- **Documentar** novos componentes com comentários JSDoc
+
+#### 2. Testes (Futuro)
+- Unit tests para componentes reutilizáveis
+- Integration tests para fluxos de CRUD
+- E2E tests para cenários críticos
+- Visual regression tests para UI
+
+#### 3. Performance
+- Usar React.memo para componentes que não precisam re-renderizar
+- Otimizar useEffect dependencies
+- Implementar debounce para filtros de busca
+- Considerar virtualization para tabelas grandes
+
+### Build Status Final
+✅ **Build Successful**: Aplicação compila sem erros TypeScript  
+✅ **Development Server**: Funcional em http://localhost:5173  
+✅ **UserManagement Implementado**: Todas as funcionalidades operacionais  
+✅ **Componentes Reutilizáveis**: Button, Input, Table, Modal criados  
+✅ **Sistema de Temas**: Integração completa com paleta de cores  
+✅ **Mock Data**: Sistema completo de dados de teste  
+✅ **Screenshots**: Resultado visual documentado  
+
+### Resumo da Arquitetura Expandida
+```
+src/
+├── types/
+│   └── User.ts                    # ✅ Definições de tipos para usuários
+├── data/
+│   └── mockUsers.ts              # ✅ Sistema de mock data com API simulada
+├── components/
+│   ├── Button/                   # ✅ Componente de botão reutilizável
+│   ├── Input/                    # ✅ Componente de input com validação
+│   ├── Table/                    # ✅ Tabela customizada com sorting/ações
+│   ├── Modal/                    # ✅ Modal reutilizável com tamanhos
+│   ├── Card/                     # Existente - usado nas estatísticas
+│   ├── Icon/                     # Existente - integrado nos componentes
+│   └── Notification/             # Existente - preparado para feedback
+├── pages/
+│   ├── UserManagementPage/       # ✅ Página principal de gestão
+│   └── DashboardPage/            # Existente - tela inicial
+└── themes/                       # Existente - sistema de cores integrado
+```
+
+---
+## v5.0 - Implementação Completa do Sistema de Empresas e Formulários Dinâmicos
+
+### Data da Atualização
+**2025-01-02** - Implementação completa dos requisitos de cadastro de empresas e formulários dinâmicos de usuários
+
+### Objetivos Cumpridos ✅
+✅ **Tela de cadastro e listagem de empresas**:
+   - Formulário completo para cadastro de empresa (Nome, CNPJ, Email, Telefone, Endereço, etc.)
+   - Tela de detalhes da empresa exibindo lista de operadores vinculados
+   - Sem adição de usuários no momento do cadastro inicial da empresa
+   
+✅ **Ajustes no formulário de cadastro de usuário**:
+   - Campo Empresa: Combobox dinâmico com filtragem baseada no tipo de usuário
+   - Campo Operador: Combobox dinâmico com filtros por empresa selecionada
+   - Campo Status: Substituído input por radio buttons
+   - Visibilidade dinâmica dos campos durante preenchimento do formulário
+   
+✅ **Regras de associação e filtragem**:
+   - Se usuário ativo for do tipo sistema: exibe todas as empresas
+   - Se usuário ativo for operador: exibe apenas empresas associadas a ele
+   - Se tipo selecionado for cliente e usuário ativo for sistema: exibe campos Empresa e Operador
+   - Se tipo selecionado for cliente e usuário ativo for operador: operador automaticamente associado
+   - Se tipo selecionado for operador: exibir somente campo Empresa
+   - Se tipo selecionado for cliente: ocultar campos id do operador e código do cliente (quando apropriado)
+
+### Implementação Realizada
+
+#### 1. Sistema de Empresas (CompanyManagement)
+
+**Estrutura de Tipos (src/types/Company.ts):**
+- `Company`: Interface principal com campos de negócio brasileiros (CNPJ, endereço, etc.)
+- `CreateCompanyRequest`, `UpdateCompanyRequest`: Interfaces para operações CRUD
+- `CompanyDetailsResponse`: Resposta com detalhes da empresa e operadores vinculados
+- `CompanyFilters`, `CompanyListParams`: Interfaces para filtros e paginação
+
+**Mock Data System (src/data/mockCompanies.ts):**
+- 4 empresas brasileiras com dados realistas (CNPJs válidos, endereços, telefones)
+- Funções de API simulada com delays reais (800-1200ms)
+- Validação de CNPJ e formatação automática
+- Associação com operadores via array de IDs
+- Função `getCompaniesForUser()` para filtrar empresas por tipo de usuário
+
+**CompanyManagementPage (src/pages/CompanyManagementPage/):**
+- Dashboard com estatísticas (Total, Ativas, Com/Sem Operadores)
+- Listagem completa com busca e filtros por status
+- CRUD completo: Criar, Editar, Excluir empresas
+- Modal forms com validação de CNPJ e email
+- Exibição de operadores vinculados por empresa
+- Design responsivo seguindo tema estabelecido
+
+#### 2. Componentes Reutilizáveis Criados
+
+**Select Component (src/components/Select.tsx):**
+- Dropdown customizado com integração ao tema
+- Suporte a loading states, error states, disabled
+- Tamanhos: small, medium, large
+- Props: options, placeholder, onChange, fullWidth, etc.
+- Estilização consistente com outros componentes
+
+**Radio Component (src/components/Radio.tsx):**
+- Radio buttons customizados com tema integrado  
+- Direções: horizontal, vertical
+- Tamanhos: small, medium, large
+- Estados visuais para disabled e checked
+- Acessibilidade com navegação por teclado
+
+#### 3. Formulários Dinâmicos de Usuários (UserManagement Enhanced)
+
+**Estado de Contexto Implementado:**
+```typescript
+// Mock do usuário atual para testar cenários
+const [currentUser] = useState<User>({
+  userType: 'UserSystem', // Alterável para testar: 'UserSystem' | 'UserOperator' | 'UserClient'
+  // ... outros campos
+});
+
+// Estados para empresas e operadores
+const [companies, setCompanies] = useState<Company[]>([]);
+const [availableOperators, setAvailableOperators] = useState<User[]>([]);
+```
+
+**Lógica de Visibilidade de Campos:**
+```typescript
+const shouldShowField = (field: string): boolean => {
+  switch (field) {
+    case 'company':
+      return formData.userType === 'UserOperator' || 
+             (formData.userType === 'UserClient' && currentUser.userType === 'UserSystem');
+    case 'operator':
+      return formData.userType === 'UserClient' && currentUser.userType === 'UserSystem';
+    case 'operatorId':
+    case 'clientCode':
+      return formData.userType === 'UserClient' && currentUser.userType === 'UserSystem';
+    default:
+      return true;
+  }
+};
+```
+
+**Filtragem Dinâmica de Dados:**
+- Empresas filtradas por `getCompaniesForUser(userId, userType)`
+- Operadores filtrados por empresa selecionada via `useEffect`
+- Auto-associação quando operador cria cliente
+
+**Comportamentos Implementados:**
+
+1. **Usuário Sistema criando qualquer tipo**:
+   - Vê todas as empresas disponíveis
+   - Para clientes: pode escolher empresa e operador
+   - Para operadores: deve escolher empresa
+   
+2. **Usuário Operador criando cliente**:
+   - Cliente automaticamente associado ao operador ativo
+   - Campos Empresa/Operador ficam ocultos
+   - Exibe informação visual de associação automática
+   
+3. **Campos dinâmicos por tipo**:
+   - **UserOperator**: Empresa (obrigatório), Departamento
+   - **UserClient**: Empresa (se sistema), Operador (se sistema), Código Cliente (se sistema)
+   - **UserSystem**: Sem campos específicos
+
+#### 4. Melhorias de UX Implementadas
+
+**Status com Radio Buttons:**
+- Substituído select dropdown por radio buttons horizontais
+- Estados visuais claros (Ativo/Inativo)
+- Melhor acessibilidade e usabilidade
+
+**Feedback Visual:**
+- Loading states para carregamento de empresas
+- Mensagens explicativas para regras de associação
+- Validation states nos campos obrigatórios
+- Tooltips informativos para operadores
+
+**Responsividade:**
+- Grid layout que se adapta a diferentes resoluções
+- Formulários em grid responsivo (auto-fit, minmax)
+- Modal com tamanhos apropriados
+
+### Screenshots da Implementação
+
+**Gestão de Empresas:**
+![Company Management](https://github.com/user-attachments/assets/83ff6ec3-904b-454a-b025-9a52c31e0e97)
+
+**Formulário Dinâmico de Usuários:**
+![Enhanced User Form](https://github.com/user-attachments/assets/bf1cc706-3a2e-4c59-afe0-05df1b47439f)
+
+### Funcionalidades Testadas e Validadas ✅
+
+#### 1. Gestão de Empresas
+- ✅ CRUD completo (Create, Read, Update, Delete)
+- ✅ Busca por nome, CNPJ, email
+- ✅ Filtros por status (Ativo/Inativo)
+- ✅ Validação de CNPJ brasileiro
+- ✅ Estatísticas dinâmicas (total, ativas, com/sem operadores)
+- ✅ Associação de operadores por empresa
+
+#### 2. Formulários Dinâmicos de Usuários
+- ✅ Visibilidade de campos baseada no tipo de usuário ativo
+- ✅ Filtragem de empresas por permissões do usuário
+- ✅ Filtragem de operadores por empresa selecionada
+- ✅ Auto-associação de operador quando apropriado
+- ✅ Radio buttons para status (substitui dropdown)
+- ✅ Validação contextual e feedback visual
+
+#### 3. Cenários de Uso Testados
+- ✅ **UserSystem** criando todos os tipos de usuário
+- ✅ **UserOperator** criando clientes (associação automática)
+- ✅ Mudança de tipo de usuário durante preenchimento
+- ✅ Seleção de empresa atualizando lista de operadores
+- ✅ Formulários de criação e edição (ambos com mesma lógica)
+
+### Arquitetura Final Expandida
+```
+src/
+├── types/
+│   ├── User.ts                    # Tipos de usuário existentes
+│   └── Company.ts                 # ✅ Novos tipos de empresa
+├── data/
+│   ├── mockUsers.ts              # Dados de usuário existentes  
+│   └── mockCompanies.ts          # ✅ Sistema completo de empresas
+├── components/
+│   ├── Select.tsx                # ✅ Combobox dinâmico
+│   ├── Radio.tsx                 # ✅ Radio buttons customizados
+│   ├── Button/                   # Existente - usado nos formulários
+│   ├── Input/                    # Existente - usado nos formulários
+│   ├── Table/                    # Existente - usado nas listagens
+│   ├── Modal/                    # Existente - usado nos CRUDs
+│   ├── Card/                     # Existente - usado nos dashboards
+│   ├── Icon/                     # Existente - integrado
+│   └── Notification/             # Existente - preparado para uso
+├── pages/
+│   ├── CompanyManagementPage/    # ✅ Gestão completa de empresas
+│   ├── UserManagementPage/       # ✅ Formulários dinâmicos implementados
+│   └── DashboardPage/            # Existente - tela inicial
+└── themes/                       # Existente - integrado em tudo
+
+---
